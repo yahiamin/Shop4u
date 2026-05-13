@@ -1,0 +1,54 @@
+﻿@model Shop4u.Models.product
+
+@{
+    ViewBag.Title = "Product Details";
+}
+
+<div class="container mt-5">
+    <div class="card" style="background-color: #2c3e50; color: white; border-radius: 15px; overflow: hidden; border: 2px solid #e67e22; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        <div class="row g-0">
+            <div class="col-md-5 text-center p-4" style="background: #fff; display: flex; align-items: center; justify-content: center;">
+                @if (!string.IsNullOrEmpty(Model.ImagePath))
+                {
+                    <img src="@Url.Content(Model.ImagePath)" class="img-fluid rounded" alt="@Model.Name" style="max-height: 400px; object-fit: contain;">
+                }
+                else
+                {
+                    <div class="text-muted p-5">
+                        <i class="glyphicon glyphicon-picture" style="font-size: 50px;"></i><br />
+                        No Image Available
+                    </div>
+                }
+            </div>
+
+            <div class="col-md-7">
+                <div class="card-body p-5">
+                    <h1 class="display-4" style="color: #e67e22; font-weight: bold; margin-bottom: 20px;">@Model.Name</h1>
+                    <hr style="background-color: #e67e22; height: 2px; opacity: 1;">
+
+                    <p class="lead" style="font-size: 1.2rem; min-height: 100px;">@Model.Description</p>
+
+                    <div class="row mt-4">
+                        <div class="col-6">
+                            <h3 class="text-warning" style="font-weight: bold;">Price:</h3>
+                            <p style="font-size: 1.5rem;">$@Model.Price</p>
+                        </div>
+                        <div class="col-6">
+                            <h3 class="text-warning" style="font-weight: bold;">Stock:</h3>
+                            <p style="font-size: 1.5rem;"><span class="badge bg-light text-dark">@Model.Quantity Items</span></p>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-3">
+                        <a href="@Url.Action("Index")" class="btn btn-outline-light btn-lg" style="border-radius: 30px; padding: 10px 30px;">
+                            <i class="glyphicon glyphicon-arrow-left"></i> Back to Catalog
+                        </a>
+                        <button class="btn btn-warning btn-lg" style="border-radius: 30px; padding: 10px 30px; font-weight: bold;" onclick="window.print()">
+                            <i class="glyphicon glyphicon-print"></i> Print PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
